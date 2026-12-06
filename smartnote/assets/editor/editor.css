@@ -1,0 +1,368 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --border: #d0d7de;
+  --surface: #f6f8fa;
+  --accent: #2563eb;
+  --code-bg: #f6f8fa;
+  --quote-border: #2563eb;
+  --quote-bg: #f0f6ff;
+  --table-header: #f1f5f9;
+}
+
+html[data-theme="dark"] {
+  --bg: #181a1f;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --border: #30363d;
+  --surface: #21252b;
+  --accent: #60a5fa;
+  --code-bg: #1e222a;
+  --quote-border: #60a5fa;
+  --quote-bg: #1e293b;
+  --table-header: #262b33;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+#editor-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 36px 80px 36px;
+}
+
+.ProseMirror {
+  outline: none;
+  min-height: 70vh;
+}
+
+.ProseMirror p,
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror h4,
+.ProseMirror li,
+.ProseMirror blockquote {
+  unicode-bidi: plaintext;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-inline-start: 28px;
+  padding-inline-end: 0;
+  margin: 0.5em 0;
+}
+
+.ProseMirror [dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.ProseMirror [dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+#editor[dir="rtl"] .ProseMirror ul,
+#editor[dir="rtl"] .ProseMirror ol {
+  direction: rtl;
+  text-align: right;
+}
+
+#editor[dir="rtl"] .ProseMirror th,
+#editor[dir="rtl"] .ProseMirror td {
+  text-align: right;
+}
+
+.ProseMirror h1 {
+  font-size: 1.85em;
+  font-weight: 700;
+  margin: 1.1em 0 0.5em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+
+.ProseMirror h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  margin: 1em 0 0.45em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 0.9em 0 0.4em;
+}
+
+.ProseMirror p {
+  margin: 0.55em 0;
+}
+
+.ProseMirror a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.ProseMirror blockquote {
+  margin: 0.8em 0;
+  padding: 0.5em 1em;
+  border-inline-start: 4px solid var(--quote-border);
+  background: var(--quote-bg);
+  border-radius: 4px;
+}
+
+.ProseMirror code {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ProseMirror pre {
+  font-family: "Cascadia Code", "Consolas", monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.ProseMirror pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Syntax highlighting */
+.hljs-keyword, .hljs-selector-tag { color: #cf222e; font-weight: 600; }
+.hljs-string, .hljs-attr { color: #0a3069; }
+.hljs-number, .hljs-literal { color: #0550ae; }
+.hljs-comment { color: #6e7781; font-style: italic; }
+.hljs-title, .hljs-function { color: #8250df; }
+
+html[data-theme="dark"] .hljs-keyword, html[data-theme="dark"] .hljs-selector-tag { color: #ff7b72; }
+html[data-theme="dark"] .hljs-string, html[data-theme="dark"] .hljs-attr { color: #a5d6ff; }
+html[data-theme="dark"] .hljs-number, html[data-theme="dark"] .hljs-literal { color: #79c0ff; }
+html[data-theme="dark"] .hljs-comment { color: #8b949e; }
+html[data-theme="dark"] .hljs-title, html[data-theme="dark"] .hljs-function { color: #d2a8ff; }
+
+/* Tables */
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  vertical-align: top;
+  min-width: 60px;
+}
+
+.ProseMirror th {
+  background: var(--table-header);
+  font-weight: 600;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.4em 0;
+}
+
+/* Math nodes */
+.sn-math-inline {
+  display: inline-block;
+  padding: 0 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: middle;
+}
+
+.sn-math-inline,
+.sn-math-inline .katex {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+
+.sn-math-block,
+.sn-math-block .katex,
+.sn-math-block .katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: center !important;
+}
+
+.sn-math-inline:hover {
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.sn-math-block {
+  display: block;
+  margin: 1em 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid transparent;
+  overflow-x: auto;
+  cursor: pointer;
+  direction: ltr;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+.sn-math-block:hover {
+  border-color: var(--accent);
+}
+
+/* Mermaid diagrams */
+.sn-mermaid-block {
+  display: block;
+  margin: 1em 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  direction: ltr;
+  overflow-x: auto;
+  cursor: pointer;
+}
+.sn-mermaid-block:hover {
+  border-color: var(--accent);
+}
+.sn-mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Callout blocks */
+.sn-callout {
+  margin: 1em 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border-inline-start: 4px solid #2563eb;
+  background: #eff6ff;
+}
+.sn-callout::before {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+.sn-callout-exam { border-inline-start-color: #d97706; background: #fffbeb; }
+.sn-callout-exam::before { content: "📝 نکته امتحانی / Exam Tip"; color: #b45309; }
+.sn-callout-definition { border-inline-start-color: #2563eb; background: #eff6ff; }
+.sn-callout-definition::before { content: "📘 تعریف / Definition"; color: #1d4ed8; }
+.sn-callout-example { border-inline-start-color: #16a34a; background: #f0fdf4; }
+.sn-callout-example::before { content: "✅ مثال حل‌شده / Worked Example"; color: #15803d; }
+.sn-callout-warning { border-inline-start-color: #dc2626; background: #fef2f2; }
+.sn-callout-warning::before { content: "⚠️ هشدار / Warning"; color: #b91c1c; }
+
+html[data-theme="dark"] .sn-callout-exam { background: #2d2310; }
+html[data-theme="dark"] .sn-callout-definition { background: #162238; }
+html[data-theme="dark"] .sn-callout-example { background: #122a1c; }
+html[data-theme="dark"] .sn-callout-warning { background: #2f1515; }
+
+/* Images */
+.sn-image-figure {
+  margin: 1.2em auto;
+  text-align: center;
+}
+
+.sn-image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.sn-image-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: block;
+  margin: 0 auto;
+}
+
+.sn-image-status {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: 6px;
+}
+
+.sn-retry-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.sn-image-controls {
+  display: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  gap: 4px;
+}
+
+.sn-image-wrap:hover .sn-image-controls {
+  display: flex;
+}
+
+body.preview-mode .sn-image-controls {
+  display: none !important;
+}
+
+.sn-image-controls button {
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sn-image-caption {
+  margin-top: 6px;
+  font-size: 0.88em;
+  color: var(--muted);
+  font-style: italic;
+}

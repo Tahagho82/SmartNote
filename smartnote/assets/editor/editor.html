@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartNote Editor</title>
+  <link rel="stylesheet" href="katex/katex.min.css" />
+  <link rel="stylesheet" href="editor.css" />
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+</head>
+<body>
+  <div id="editor-container">
+    <div id="editor" dir="auto"></div>
+  </div>
+  <script>
+    window.snBridge = null;
+    if (typeof QWebChannel !== "undefined" && typeof qt !== "undefined") {
+      new QWebChannel(qt.webChannelTransport, function (channel) {
+        window.snBridge = channel.objects.snBridge;
+        if (window.__snEditorInitialized && window.snBridge && window.snBridge.onEditorReady) {
+          window.snBridge.onEditorReady();
+        }
+      });
+    }
+  </script>
+  <script src="mermaid.min.js"></script>
+  <script src="editor.bundle.js"></script>
+</body>
+</html>

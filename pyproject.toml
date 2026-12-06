@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartnote-study"
+version = "1.0.0b1"
+description = "AI-Powered Windows Study Notebook: Capture ChatGPT explanations with LaTeX math, Mermaid diagrams, tables, and images, organize chapters, and export to PDF & Word."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+keywords = [
+    "chatgpt",
+    "study-notebook",
+    "windows-desktop",
+    "pyside6",
+    "latex",
+    "katex",
+    "mermaid",
+    "markdown",
+    "pdf-export",
+    "docx-export",
+    "persian-rtl",
+    "academic-notes",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "PySide6>=6.8.0",
+    "Pillow>=11.0.0",
+    "python-docx>=1.1.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "markdown-it-py>=3.0.0",
+    "mdit-py-plugins>=0.4.0",
+    "bleach>=6.1.0",
+    "latex2mathml>=3.77.0",
+    "Pygments>=2.18.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyinstaller>=6.10.0",
+]
+
+[project.gui-scripts]
+smartnote = "smartnote.app:run_app"
+
+[tool.setuptools.packages.find]
+include = ["smartnote*"]
+
+[tool.setuptools.package-data]
+smartnote = ["assets/*", "assets/editor/*", "assets/editor/katex/*", "assets/editor/katex/fonts/*"]
