@@ -199,7 +199,7 @@ class NotebookCompiler:
         mermaid_js = (get_resource_dir() / "editor" / "mermaid.min.js").as_uri()
         doc_dir = notebook.default_direction if notebook.default_direction in ("ltr", "rtl") else "auto"
 
-        font_stack = f'"{opts.font_family}", "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif'
+        font_stack = f'"{opts.font_family}", "Vazirmatn", "Geeza Pro", "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif'
         line_height = "1.85" if opts.template == "book" else ("1.5" if opts.template == "summary" else "1.7")
         header_txt = html_lib.escape(opts.header_text or notebook.title)
         footer_txt = html_lib.escape(opts.footer_text or (notebook.subject or ""))

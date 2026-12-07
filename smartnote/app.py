@@ -19,8 +19,12 @@ def run_app() -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName(__app_name__)
+    app.setOrganizationName(__app_name__)
 
-    icon_path = get_resource_dir() / "icon.ico"
+    res_dir = get_resource_dir()
+    icon_path = res_dir / ("icon.png" if sys.platform == "darwin" else "icon.ico")
+    if not icon_path.exists():
+        icon_path = res_dir / "icon.png"
     if icon_path.exists():
         app.setWindowIcon(QIcon(str(icon_path)))
 

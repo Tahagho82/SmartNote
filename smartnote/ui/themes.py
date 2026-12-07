@@ -4,7 +4,7 @@ LIGHT_QSS = """
 QMainWindow, QDialog {
     background-color: #f8fafc;
     color: #0f172a;
-    font-family: "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
+    font-family: "SF Pro Text", "Segoe UI", "Vazirmatn", "Geeza Pro", Tahoma, sans-serif;
     font-size: 13px;
 }
 QWidget#LeftSidebar, QWidget#MiddleSidebar {
@@ -97,7 +97,7 @@ DARK_QSS = """
 QMainWindow, QDialog {
     background-color: #121418;
     color: #e6edf3;
-    font-family: "Segoe UI", "Vazirmatn", Tahoma, sans-serif;
+    font-family: "SF Pro Text", "Segoe UI", "Vazirmatn", "Geeza Pro", Tahoma, sans-serif;
     font-size: 13px;
 }
 QWidget#LeftSidebar, QWidget#MiddleSidebar {

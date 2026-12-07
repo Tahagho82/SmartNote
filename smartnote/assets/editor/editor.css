@@ -33,7 +33,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Vazirmatn", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-family: "Vazirmatn", "Geeza Pro", "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.75;
 }

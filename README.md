@@ -1,22 +1,33 @@
-# SmartNote — AI-Powered Study Notebook for Windows
+# SmartNote — AI-Powered Study Notebook for Windows & macOS
 
 ![Version](https://img.shields.io/badge/version-1.0.0--beta.1-blue)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0078D6)
 ![Python](https://img.shields.io/badge/python-3.12%2B-3776AB)
 ![GUI](https://img.shields.io/badge/GUI-PySide6%20%2B%20TipTap%20%2B%20KaTeX-41CD52)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**SmartNote** is a free, offline-first **Windows desktop study notebook** built for students, researchers, and engineers who study textbooks with **ChatGPT / AI assistants**.
+**SmartNote** is a free, offline-first **Windows & macOS desktop study notebook** built for students, researchers, and engineers who study textbooks with **ChatGPT / AI assistants**.
 
 Copy any explanation from ChatGPT—complete with **LaTeX equations, Mermaid diagrams, tables, syntax-highlighted code blocks, images, and Persian/English mixed text**—and paste it directly into SmartNote without losing structure. Organize your notes into chapters, review with built-in flashcards, read your reference PDF side-by-side, and export everything into a publication-ready **PDF**, editable **Microsoft Word (`.docx`)**, **Interactive HTML**, or **Markdown**.
 
 ---
 
-## نصب سریع برای کاربران عادی ویندوز (بدون نیاز به پایتون)
+## نصب سریع برای کاربران عادی (بدون نیاز به پایتون)
 
+### ویندوز (Windows 10 / 11)
 1. از بخش **[Releases](../../releases)** فایل `SmartNote-v1.0.0-beta.1-win64.zip` را دانلود کنید.
 2. فایل ZIP را Extract کنید.
-3. روی **`SmartNote.exe`** دوبار کلیک کنید و لذت ببرید! (تمام کتابخانه‌ها، ویرایشگر، فونت‌های ریاضی KaTeX و نمودارهای Mermaid به‌صورت کاملاً آفلاین داخل برنامه قرار دارند.)
+3. روی **`SmartNote.exe`** دوبار کلیک کنید.
+
+### مک (macOS)
+1. از بخش **[Releases](../../releases)** فایل `SmartNote-v1.0.0-beta.1-macos.dmg` (یا `.zip`) را دانلود کنید.
+2. فایل `SmartNote.app` را داخل پوشه **Applications** بکشید.
+3. برای اولین اجرا در نسخه بتا (اگر macOS پیام امنیتی داد)، در Terminal دستور زیر را بزنید یا با راست‌کلیک روی برنامه **Open** را انتخاب کنید:
+   ```bash
+   xattr -cr /Applications/SmartNote.app
+   ```
+
+(تمام کتابخانه‌ها، ویرایشگر، فونت‌های ریاضی KaTeX و نمودارهای Mermaid به‌صورت کاملاً آفلاین داخل برنامه قرار دارند.)
 
 ---
 

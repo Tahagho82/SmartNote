@@ -24,6 +24,8 @@ def get_default_data_dir() -> Path:
     if env_dir:
         return Path(env_dir)
     if getattr(sys, "frozen", False):
+        if sys.platform == "darwin":
+            return Path.home() / "Library" / "Application Support" / "SmartNote"
         return Path(sys.executable).resolve().parent / "SmartNoteData"
     return Path.cwd() / "SmartNoteData"
 
