@@ -1,16 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_data_files
 
 block_cipher = None
+
+datas = [
+    ('smartnote/assets', 'smartnote/assets'),
+]
+datas += collect_data_files('latex2mathml')
+datas += collect_data_files('docx')
 
 a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[
-        ('smartnote/assets', 'smartnote/assets'),
-    ],
+    datas=datas,
     hiddenimports=[
         'PySide6.QtWebEngineWidgets',
         'PySide6.QtWebEngineCore',
