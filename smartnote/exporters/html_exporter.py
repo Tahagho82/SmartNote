@@ -123,6 +123,9 @@ class HtmlExporter:
     <input type="search" id="searchBox" placeholder="Search..." oninput="filterChapters(this.value)" />
     <h3>{html_lib.escape(compiled.title)}</h3>
     <nav>{toc_items}</nav>
+    <div style="margin-top:24px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);">
+      SmartNote — Created by <a href="https://github.com/Tahagho82/SmartNote" target="_blank" style="color:var(--accent);">MTahagho</a>
+    </div>
   </aside>
   <main>
     {"".join(chapter_sections)}

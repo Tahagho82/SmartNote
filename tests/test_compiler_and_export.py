@@ -108,6 +108,8 @@ def test_html_markdown_archive_and_custom_styles(tmp_path: Path) -> None:
     compiled = NotebookCompiler().compile(nb, [(ch, doc)], style_options=opts)
     assert "B Nazanin" in compiled.full_html
     assert "Algorithm Design" in compiled.full_html
+    assert "MTahagho" in compiled.full_html
+    assert "https://github.com/Tahagho82/SmartNote" in compiled.full_html
 
     # Interactive HTML
     html_out = tmp_path / "exports" / "algo.html"
