@@ -501,6 +501,31 @@ class NotebookCompiler:
     [data-callout-type="example"]::before {{ content: "✅ مثال حل‌شده / Worked Example"; color: #15803d; }}
     [data-callout-type="warning"] {{ border-inline-start-color: #dc2626; background: #fef2f2; }}
     [data-callout-type="warning"]::before {{ content: "⚠️ هشدار / Warning"; color: #b91c1c; }}
+    [data-type="code-output"] {{
+      margin: -4px 0 14px 0;
+      padding: 8px 12px;
+      border-radius: 0 0 6px 6px;
+      border: 1px dashed #cbd5e1;
+      border-left: 4px solid #10b981;
+      background: #f0fdf4;
+      direction: ltr;
+      text-align: left;
+      page-break-inside: avoid;
+    }}
+    [data-type="code-output"]::before {{
+      content: "▶ Output";
+      display: block;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #059669;
+      margin-bottom: 4px;
+    }}
+    [data-type="code-output"] pre {{
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }}
   </style>
 </head>
 <body>

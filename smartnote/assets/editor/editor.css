@@ -290,6 +290,41 @@ html[data-theme="dark"] .sn-callout-definition { background: #162238; }
 html[data-theme="dark"] .sn-callout-example { background: #122a1c; }
 html[data-theme="dark"] .sn-callout-warning { background: #2f1515; }
 
+/* Jupyter / Code Cell Output */
+.sn-code-output {
+  margin: -4px 0 14px 0;
+  padding: 10px 14px;
+  border-radius: 0 0 8px 8px;
+  border: 1px dashed var(--border);
+  border-left: 4px solid #10b981;
+  background: rgba(16, 185, 129, 0.05);
+  direction: ltr;
+  text-align: left;
+}
+.sn-code-output::before {
+  content: "▶ Output";
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.sn-code-output pre {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.88em;
+}
+html[data-theme="dark"] .sn-code-output {
+  background: rgba(16, 185, 129, 0.08);
+}
+html[data-theme="dark"] .sn-code-output::before {
+  color: #34d399;
+}
+
 /* Images */
 .sn-image-figure {
   margin: 1.2em auto;

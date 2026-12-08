@@ -331,6 +331,21 @@ const CalloutBlock = Node.create({
   },
 });
 
+const CodeOutputBlock = Node.create({
+  name: "codeOutputBlock",
+  group: "block",
+  content: "block+",
+  defining: true,
+
+  parseHTML() {
+    return [{ tag: 'div[data-type="code-output"]' }];
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ["div", mergeAttributes(HTMLAttributes, { "data-type": "code-output", class: "sn-code-output", dir: "ltr" }), 0];
+  },
+});
+
 const SmartImage = Node.create({
   name: "smartImage",
   group: "block",
@@ -550,6 +565,7 @@ function initSmartNoteEditor() {
       MathBlock,
       MermaidBlock,
       CalloutBlock,
+      CodeOutputBlock,
       SmartImage,
     ],
     content: "<p></p>",

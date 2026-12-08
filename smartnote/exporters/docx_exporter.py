@@ -284,6 +284,22 @@ class DocxExporter:
                 pPr_b.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>'))
                 self._render_inline(p_body, child, default_rtl=default_rtl or _has_rtl_text(body_txt))
 
+            elif name == "div" and child.get("data-type") == "code-output":
+                p_lbl = doc.add_paragraph()
+                _set_paragraph_rtl(p_lbl, False)
+                r_lbl = p_lbl.add_run("▶ Output:")
+                r_lbl.bold = True
+                r_lbl.font.size = Pt(9)
+                r_lbl.font.color.rgb = RGBColor(5, 150, 105)
+                p = doc.add_paragraph()
+                _set_paragraph_rtl(p, False)
+                p.paragraph_format.left_indent = Inches(0.25)
+                pPr = p._p.get_or_add_pPr()
+                pPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="F0FDF4"/>'))
+                r = p.add_run(child.get_text())
+                r.font.name = "Consolas"
+                r.font.size = Pt(9)
+
             elif name == "div" and child.get("data-type") == "mermaid-block":
                 code_text = (child.get("data-code") or child.get_text() or "").strip()
                 p_lbl = doc.add_paragraph("Mermaid Diagram:")

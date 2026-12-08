@@ -78,7 +78,9 @@ class IpynbImporter:
                     if otype == "stream":
                         txt = _as_text(out.get("text")).strip()
                         if txt:
-                            html_parts.append(f"<pre><code>{html_lib.escape(txt)}</code></pre>")
+                            html_parts.append(
+                                f'<div data-type="code-output"><pre><code>{html_lib.escape(txt)}</code></pre></div>'
+                            )
                     elif otype in ("execute_result", "display_data"):
                         data = out.get("data") or {}
                         if "image/png" in data:
@@ -89,11 +91,15 @@ class IpynbImporter:
                             html_parts.append(f'<img src="data:image/jpeg;base64,{b64}" alt="Notebook Output" />')
                         elif "text/html" in data:
                             raw_out_html = _as_text(data["text/html"])
-                            html_parts.append(sanitize_and_normalize_html(raw_out_html))
+                            html_parts.append(
+                                f'<div data-type="code-output">{sanitize_and_normalize_html(raw_out_html)}</div>'
+                            )
                         elif "text/plain" in data:
                             txt = _as_text(data["text/plain"]).strip()
                             if txt and not txt.startswith("<Figure size"):
-                                html_parts.append(f"<pre><code>{html_lib.escape(txt)}</code></pre>")
+                                html_parts.append(
+                                    f'<div data-type="code-output"><pre><code>{html_lib.escape(txt)}</code></pre></div>'
+                                )
                     elif otype == "error":
                         ename = html_lib.escape(str(out.get("ename") or "Error"))
                         evalue = html_lib.escape(str(out.get("evalue") or ""))

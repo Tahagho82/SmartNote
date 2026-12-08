@@ -50,6 +50,7 @@ def test_ipynb_importer_parses_markdown_code_latex_and_outputs(tmp_path: Path) -
     assert 'data-type="math-inline"' in html
     assert 'class="language-python"' in html
     assert "import numpy as np" in html
+    assert 'data-type="code-output"' in html
     assert "hello" in html
     assert "data:image/png;base64," in html
     assert 'data-callout-type="warning"' in html
