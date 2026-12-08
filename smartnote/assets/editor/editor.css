@@ -290,26 +290,91 @@ html[data-theme="dark"] .sn-callout-definition { background: #162238; }
 html[data-theme="dark"] .sn-callout-example { background: #122a1c; }
 html[data-theme="dark"] .sn-callout-warning { background: #2f1515; }
 
+/* Modern IDE Code Card */
+.sn-code-card {
+  margin: 14px 0 6px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--code-bg);
+  direction: ltr;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.sn-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.sn-code-lang {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.sn-code-actions {
+  display: flex;
+  gap: 6px;
+}
+.sn-code-actions button,
+.sn-cell-del-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.sn-code-actions button:hover {
+  color: var(--fg);
+  background: var(--bg);
+}
+.sn-cell-del-btn:hover {
+  color: #dc2626 !important;
+  border-color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+body.preview-mode .sn-code-actions,
+body.preview-mode .sn-cell-del-btn {
+  display: none !important;
+}
+.sn-code-card pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  font-family: "Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+
 /* Jupyter / Code Cell Output */
 .sn-code-output {
-  margin: -4px 0 14px 0;
+  margin: 0 0 16px 0;
   padding: 10px 14px;
-  border-radius: 0 0 8px 8px;
+  border-radius: 8px;
   border: 1px dashed var(--border);
   border-left: 4px solid #10b981;
   background: rgba(16, 185, 129, 0.05);
   direction: ltr;
   text-align: left;
 }
-.sn-code-output::before {
-  content: "▶ Output";
-  display: block;
+.sn-code-output-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 11px;
   font-weight: 700;
   color: #059669;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 6px;
+  user-select: none;
 }
 .sn-code-output pre {
   background: transparent;
@@ -321,7 +386,7 @@ html[data-theme="dark"] .sn-callout-warning { background: #2f1515; }
 html[data-theme="dark"] .sn-code-output {
   background: rgba(16, 185, 129, 0.08);
 }
-html[data-theme="dark"] .sn-code-output::before {
+html[data-theme="dark"] .sn-code-output-bar {
   color: #34d399;
 }
 

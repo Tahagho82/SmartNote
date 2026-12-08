@@ -344,6 +344,126 @@ const CodeOutputBlock = Node.create({
   renderHTML({ HTMLAttributes }) {
     return ["div", mergeAttributes(HTMLAttributes, { "data-type": "code-output", class: "sn-code-output", dir: "ltr" }), 0];
   },
+
+  addNodeView() {
+    return ({ node, getPos, editor }) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sn-code-output";
+      wrap.setAttribute("data-type", "code-output");
+      wrap.setAttribute("dir", "ltr");
+
+      const bar = document.createElement("div");
+      bar.className = "sn-code-output-bar";
+      bar.contentEditable = "false";
+
+      const lbl = document.createElement("span");
+      lbl.textContent = "▶ Output";
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "sn-cell-del-btn";
+      delBtn.textContent = "✕";
+      delBtn.title = "Delete output";
+      delBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!editor.isEditable || typeof getPos !== "function") return;
+        const pos = getPos();
+        editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run();
+      };
+
+      bar.appendChild(lbl);
+      bar.appendChild(delBtn);
+
+      const content = document.createElement("div");
+      content.className = "sn-code-output-body";
+
+      wrap.appendChild(bar);
+      wrap.appendChild(content);
+
+      return {
+        dom: wrap,
+        contentDOM: content,
+        update(updatedNode) {
+          if (updatedNode.type.name !== "codeOutputBlock") return false;
+          node = updatedNode;
+          return true;
+        },
+      };
+    };
+  },
+});
+
+const SmartCodeBlock = CodeBlockLowlight.extend({
+  addNodeView() {
+    return ({ node, getPos, editor }) => {
+      const wrap = document.createElement("div");
+      wrap.className = "sn-code-card";
+      wrap.setAttribute("dir", "ltr");
+
+      const header = document.createElement("div");
+      header.className = "sn-code-header";
+      header.contentEditable = "false";
+
+      const langBadge = document.createElement("span");
+      langBadge.className = "sn-code-lang";
+      langBadge.textContent = (node.attrs.language || "code").toUpperCase();
+
+      const actions = document.createElement("div");
+      actions.className = "sn-code-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copy";
+      copyBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(node.textContent || "");
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
+        }
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "sn-cell-del-btn";
+      delBtn.textContent = "✕ Delete";
+      delBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!editor.isEditable || typeof getPos !== "function") return;
+        const pos = getPos();
+        editor.chain().focus().deleteRange({ from: pos, to: pos + node.nodeSize }).run();
+      };
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(delBtn);
+      header.appendChild(langBadge);
+      header.appendChild(actions);
+
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      if (node.attrs.language) {
+        code.className = `language-${node.attrs.language}`;
+      }
+      pre.appendChild(code);
+
+      wrap.appendChild(header);
+      wrap.appendChild(pre);
+
+      return {
+        dom: wrap,
+        contentDOM: code,
+        update(updatedNode) {
+          if (updatedNode.type.name !== "codeBlock") return false;
+          node = updatedNode;
+          langBadge.textContent = (updatedNode.attrs.language || "code").toUpperCase();
+          return true;
+        },
+      };
+    };
+  },
 });
 
 const SmartImage = Node.create({
@@ -536,7 +656,7 @@ function initSmartNoteEditor() {
       StarterKit.configure({
         codeBlock: false,
       }),
-      CodeBlockLowlight.configure({
+      SmartCodeBlock.configure({
         lowlight,
       }),
       Underline,
