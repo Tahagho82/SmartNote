@@ -45,6 +45,7 @@ class MiddleSidebar(QWidget):
 
     chapter_selected = Signal(str)
     create_chapter_requested = Signal(str)
+    import_ipynb_requested = Signal()
     rename_chapter_requested = Signal(str, str)
     delete_chapters_requested = Signal(list)
     duplicate_chapters_requested = Signal(list)
@@ -66,12 +67,15 @@ class MiddleSidebar(QWidget):
         header_row = QHBoxLayout()
         self.header_label = QLabel()
         self.header_label.setObjectName("SectionHeader")
+        self.ipynb_btn = QPushButton(".ipynb")
+        self.ipynb_btn.clicked.connect(self.import_ipynb_requested)
         self.add_btn = QPushButton("+")
         self.add_btn.setObjectName("AccentButton")
         self.add_btn.setFixedWidth(34)
         self.add_btn.clicked.connect(self._prompt_create)
         header_row.addWidget(self.header_label)
         header_row.addStretch()
+        header_row.addWidget(self.ipynb_btn)
         header_row.addWidget(self.add_btn)
         layout.addLayout(header_row)
 
@@ -105,6 +109,7 @@ class MiddleSidebar(QWidget):
     def retranslate(self) -> None:
         self.header_label.setText(self.tr.t("chapters"))
         self.add_btn.setToolTip(self.tr.t("new_chapter"))
+        self.ipynb_btn.setToolTip("افزودن فایل Jupyter (.ipynb)" if self.tr.is_rtl else "Import Jupyter Notebook (.ipynb)")
         self.search_input.setPlaceholderText(self.tr.t("search_chapters"))
         self.rename_btn.setText(self.tr.t("rename_chapter"))
         self.dup_btn.setText(self.tr.t("duplicate_chapter"))

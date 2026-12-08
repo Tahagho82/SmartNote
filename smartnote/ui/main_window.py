@@ -21,6 +21,7 @@ from smartnote.config import AppSettings, DataPaths
 from smartnote.database import DatabaseManager, SmartNoteRepository
 from smartnote.exporters import NotebookArchive
 from smartnote.i18n import Translator
+from smartnote.importers import IpynbImporter
 from smartnote.media import MediaManager
 from .build_dialog import BuildNotebookDialog
 from .dialogs import MediaManagerDialog, NotebookSettingsDialog
@@ -90,6 +91,8 @@ class MainWindow(QMainWindow):
     def _setup_menus(self) -> None:
         mb = self.menuBar()
         self.file_menu = mb.addMenu("File")
+        self.act_import_ipynb = self.file_menu.addAction("Import Jupyter (.ipynb) as Chapter", self._prompt_import_ipynb)
+        self.file_menu.addSeparator()
         self.act_export_archive = self.file_menu.addAction("Export Notebook (.smartnote)", self._export_smartnote_archive)
         self.act_import_archive = self.file_menu.addAction("Import Notebook (.smartnote)", self._import_smartnote_archive)
         self.file_menu.addSeparator()
@@ -132,6 +135,7 @@ class MainWindow(QMainWindow):
         # Middle sidebar
         self.middle_sidebar.chapter_selected.connect(self._select_chapter)
         self.middle_sidebar.create_chapter_requested.connect(self._create_chapter)
+        self.middle_sidebar.import_ipynb_requested.connect(self._prompt_import_ipynb)
         self.middle_sidebar.rename_chapter_requested.connect(self._rename_chapter)
         self.middle_sidebar.delete_chapters_requested.connect(self._delete_chapters)
         self.middle_sidebar.duplicate_chapters_requested.connect(self._duplicate_chapters)
@@ -678,6 +682,7 @@ class MainWindow(QMainWindow):
             ("Language: فارسی (Persian RTL)", lambda: self._apply_language("fa")),
             ("Export Notebook (.smartnote)", self._export_smartnote_archive),
             ("Import Notebook (.smartnote)", self._import_smartnote_archive),
+            ("Import Jupyter (.ipynb) as Chapter", self._prompt_import_ipynb),
             ("Backup Now", self._create_backup),
         ]
         for nb in self.repo.list_notebooks():
@@ -700,7 +705,9 @@ class MainWindow(QMainWindow):
         text_exts = {".md", ".txt"}
         for p in paths:
             ext = p.suffix.lower()
-            if ext in image_exts:
+            if ext == ".ipynb" and p.exists():
+                self.import_ipynb_files([p])
+            elif ext in image_exts:
                 self._insert_local_image(p)
             elif ext in text_exts and p.exists():
                 raw = p.read_text(encoding="utf-8", errors="replace")
@@ -711,6 +718,45 @@ class MainWindow(QMainWindow):
                     html,
                 )
                 self.workspace.editor.insert_html(processed_html)
+
+    def _prompt_import_ipynb(self) -> None:
+        if not self._current_notebook_id:
+            return
+        files, _ = QFileDialog.getOpenFileNames(
+            self,
+            "Import Jupyter Notebook (.ipynb)",
+            "",
+            "Jupyter Notebooks (*.ipynb)",
+        )
+        if files:
+            self.import_ipynb_files([Path(f) for f in files])
+
+    def import_ipynb_files(self, paths: list[Path]) -> list[str]:
+        if not self._current_notebook_id:
+            return []
+        created_ids: list[str] = []
+        for p in paths:
+            try:
+                title, html = IpynbImporter.parse_file(p)
+                ch = self.repo.create_chapter(self._current_notebook_id, title, html)
+                processed_html, _q = self.media_manager.process_html_images(
+                    self._current_notebook_id,
+                    ch.id,
+                    html,
+                )
+                if processed_html != html:
+                    self.repo.save_chapter_document(ch.id, html=processed_html)
+                created_ids.append(ch.id)
+            except Exception as exc:
+                QMessageBox.warning(self, "Import .ipynb Error", f"Failed to import {p.name}:\n{exc}")
+        if created_ids:
+            self._refresh_chapters()
+            self.middle_sidebar.set_chapters(
+                self.repo.list_chapters(self._current_notebook_id),
+                selected_id=created_ids[-1],
+            )
+            self._select_chapter(created_ids[-1])
+        return created_ids
 
     def closeEvent(self, event) -> None:
         if self._dirty and self._current_chapter_id:
